@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive Numérique RCA — Comptes, dossiers & comité de publication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Écran d'authentification -->
+<div class="auth-wrap" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-head">
+      <svg class="auth-emblem" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" stroke="#B08B43" stroke-width="1.5"/>
+        <path d="M24 9l1.6 3.4L29 13l-2.4 2.6.6 3.6-3.2-1.7-3.2 1.7.6-3.6L19 13l3.4-.6L24 9z" fill="#B08B43"/>
+        <path d="M24 20v15M16 24h16M16 24l-2.5 6h5L16 24zm16 0l-2.5 6h5L32 24z" stroke="#16352B" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      <h1>Archive Numérique RCA</h1>
+      <div class="sub">République Centrafricaine · Accès sécurisé</div>
+    </div>
+    <div class="auth-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Connexion</button>
+        <button class="auth-tab" id="tabRegister">Demander un compte</button>
+      </div>
+      <div class="auth-msg" id="authMsg" style="display:none"></div>
+
+      <div id="loginForm">
+        <div class="field"><label>Adresse e-mail</label><input type="email" id="liEmail" placeholder="vous@archive.cf"></div>
+        <div class="field"><label>Mot de passe</label><input type="password" id="liPwd" placeholder="••••••••"></div>
+        <button class="btn btn-primary block" id="btnLogin">Se connecter</button>
+        <button class="btn block" id="btnGuest" style="margin-top:10px">Consulter le catalogue public</button>
+        <div class="demo-note">
+          <b>Comptes de démonstration</b><br>
+          admin@archive.cf / admin123 — administrateur<br>
+          comite@archive.cf / comite123 — comité de publication<br>
+          agent@archive.cf / agent123 — contributeur
+        </div>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <div class="field"><label>Nom complet</label><input id="rgNom" placeholder="Prénom Nom"></div>
+        <div class="field"><label>Organisation / service</label><input id="rgOrg" placeholder="Ministère, direction, service…"></div>
+        <div class="field"><label>Adresse e-mail</label><input type="email" id="rgEmail" placeholder="vous@archive.cf"></div>
+        <div class="field"><label>Mot de passe</label><input type="password" id="rgPwd" placeholder="6 caractères minimum"></div>
+        <button class="btn btn-brass block" id="btnRegister">Envoyer la demande</button>
+        <div class="demo-note">Votre compte sera créé en statut « en attente » et activé par l’administrateur avant la première connexion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Application -->
+<div class="shell hidden" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" stroke="#B08B43" stroke-width="1.5"/>
+        <path d="M24 9l1.6 3.4L29 13l-2.4 2.6.6 3.6-3.2-1.7-3.2 1.7.6-3.6L19 13l3.4-.6L24 9z" fill="#B08B43"/>
+        <path d="M24 20v15M16 24h16M16 24l-2.5 6h5L16 24zm16 0l-2.5 6h5L32 24z" stroke="#C9A961" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      <div><div class="nm">Archive Numérique RCA</div><div class="sb">Version développeur</div></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="user-chip"><div class="avatar" id="uAvatar">?</div><div><div class="un" id="uName">—</div><div class="ur" id="uRole">—</div></div></div>
+      <button class="btn block" id="btnLogout">Se déconnecter</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="searchInput" placeholder="Rechercher dans le catalogue publié…"></div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
